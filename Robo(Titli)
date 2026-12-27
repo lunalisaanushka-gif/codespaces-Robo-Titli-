@@ -1,0 +1,21 @@
+const int L = 2, R = 3;                        //IR sensors
+const int ENB = 5, IN1 = 7, IN2 = 8;          //Left motor
+const int ENA = 6, IN3 = 9, IN4 = 10
+void drive (int left, int right) {
+ digitalWrite(IN1, left > 0); digitalWrite(IN2, left < 0);
+ digitalWrite(IN3, right > 0); digitalWrite(IN4, right < 0);
+  analogWrite(ENA, abs(left));
+   analogWrite(ENB, abs(right));
+}
+void setup() {
+  pinMode(L, INPUT); pinMode(R, INPUT);
+  for (int p = 5; p <= 10; p++) pinMode(p, OUTPUT);
+}
+
+void loop() {
+  bool l = digitalRead(L), r = digitalRead(R);     //HGH = black Line
+  if(!l && !r)   drive(150, 150);    //Straight
+  else if (!l && !r) drive(-70,150);  //turn left
+  else if (!lS &&!r)  drive(50,-70);    //turn right
+  else drive(0, 0);                 //Stop  
+}
